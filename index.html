@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcard Reviewer</title>
+<style>
+body{font-family:Arial;background:#f5f3ff;padding:25px;text-align:center}
+main{max-width:480px;margin:auto;background:white;padding:25px;border-radius:12px}
+#card{background:#ede9fe;padding:40px 15px;min-height:100px;border-radius:12px;font-size:22px;display:grid;place-items:center}
+button{padding:12px 18px;margin:8px;background:#7c3aed;color:white;border:0;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Flashcard Reviewer</h1>
+<p id="progress"></p>
+<div id="card">Loading...</div>
+<button id="flip">Show Answer</button>
+<br>
+<button id="previous">Previous</button>
+<button id="next">Next</button>
+<p id="message"></p>
+</main>
+<script>
+const cards=[
+{question:"What does HTML stand for?",answer:"HyperText Markup Language"},
+{question:"What does CSS stand for?",answer:"Cascading Style Sheets"},
+{question:"What does CPU stand for?",answer:"Central Processing Unit"},
+{question:"What is JavaScript used for?",answer:"Adding interactive behavior to websites"},
+{question:"What does URL stand for?",answer:"Uniform Resource Locator"}
+];
+let index=0;
+let showingAnswer=false;
+const card=document.getElementById("card");
+const progress=document.getElementById("progress");
+const flip=document.getElementById("flip");
+const message=document.getElementById("message");
+
+function render(){
+card.textContent=showingAnswer?cards[index].answer:cards[index].question;
+progress.textContent=`Card ${index+1} of ${cards.length}`;
+flip.textContent=showingAnswer?"Show Question":"Show Answer";
+}
+flip.onclick=()=>{
+showingAnswer=!showingAnswer;
+render();
+};
+document.getElementById("next").onclick=()=>{
+if(index<cards.length-1){
+index++;
+showingAnswer=false;
+message.textContent="";
+render();
+}else{
+message.textContent="You reached the last card.";
+}
+};
+document.getElementById("previous").onclick=()=>{
+if(index>0){
+index--;
+showingAnswer=false;
+message.textContent="";
+render();
+}else{
+message.textContent="This is the first card.";
+}
+};
+render();
+</script>
+</main>
+</body>
+</html>
