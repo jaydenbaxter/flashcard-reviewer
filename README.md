@@ -10,3 +10,5 @@ A simple application for reviewing flashcards.
 
 ## Purpose
 To support simple and effective revision.
+## Example
+Create a flashcard containing a mathematics question and its answer.
