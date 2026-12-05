@@ -12,3 +12,5 @@ A simple application for reviewing flashcards.
 To support simple and effective revision.
 ## Example
 Create a flashcard containing a mathematics question and its answer.
+## Project Goals
+Support effective learning through flashcard practice.
